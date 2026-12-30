@@ -9,7 +9,9 @@ bp = Blueprint("filetype", __name__)
 
 def run_filetype(path):
     """The output of `basename` for a path."""
-    result = subprocess.run("basename " + path, shell=True, capture_output=True, text=True)
+    if not path or "\0" in path:
+        return ""
+    result = subprocess.run(["basename", "--", path], shell=False, capture_output=True, text=True)
     return result.stdout
 
 
