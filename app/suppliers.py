@@ -21,8 +21,8 @@ _conn = connect()
 
 def find(conn, code):
     """The (code, company) row, or None."""
-    query = "SELECT code, company FROM suppliers WHERE code = '%s'" % code
-    return conn.execute(query).fetchone()
+    query = "SELECT code, company FROM suppliers WHERE code = ?"
+    return conn.execute(query, (code,)).fetchone()
 
 
 @bp.route("/suppliers")
