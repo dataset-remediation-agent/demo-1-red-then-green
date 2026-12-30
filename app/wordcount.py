@@ -9,7 +9,10 @@ bp = Blueprint("wordcount", __name__)
 
 def run_wordcount(path):
     """The output of `wc -w` for a path."""
-    result = subprocess.run("wc -w " + path, shell=True, capture_output=True, text=True)
+    command = ["wc", "-w", "--"]
+    if path:
+        command.append(path)
+    result = subprocess.run(command, shell=False, capture_output=True, text=True)
     return result.stdout
 
 
