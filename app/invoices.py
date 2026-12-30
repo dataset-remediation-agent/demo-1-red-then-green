@@ -21,8 +21,8 @@ _conn = connect()
 
 def find(conn, number):
     """The (number, customer) row, or None."""
-    query = "SELECT number, customer FROM invoices WHERE number = '%s'" % number
-    return conn.execute(query).fetchone()
+    query = "SELECT number, customer FROM invoices WHERE number = ?"
+    return conn.execute(query, (number,)).fetchone()
 
 
 @bp.route("/invoices")
