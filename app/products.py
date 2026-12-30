@@ -21,8 +21,8 @@ _conn = connect()
 
 def find(conn, sku):
     """The (sku, name) row, or None."""
-    query = "SELECT sku, name FROM products WHERE sku = '%s'" % sku
-    return conn.execute(query).fetchone()
+    query = "SELECT sku, name FROM products WHERE sku = ?"
+    return conn.execute(query, (sku,)).fetchone()
 
 
 @bp.route("/products")
