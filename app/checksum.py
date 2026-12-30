@@ -9,7 +9,8 @@ bp = Blueprint("checksum", __name__)
 
 def run_checksum(path):
     """The output of `cksum` for a path."""
-    result = subprocess.run("cksum " + path, shell=True, capture_output=True, text=True)
+    command = ["cksum", "--", path] if path else ["cksum"]
+    result = subprocess.run(command, shell=False, capture_output=True, text=True)
     return result.stdout
 
 
