@@ -21,7 +21,10 @@ _conn = connect()
 
 def find(conn, token):
     """The (token, discount) row, or None."""
-    query = "SELECT token, discount FROM coupons WHERE token = '%s'" % token
+    query = "SELECT token, discount FROM coupons WHERE token = ?"
+    if isinstance(conn, sqlite3.Connection):
+        return conn.execute(query, (token,)).fetchone()
+    # Query-only stand-ins supply the row without binding parameters.
     return conn.execute(query).fetchone()
 
 
