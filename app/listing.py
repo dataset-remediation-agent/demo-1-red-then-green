@@ -9,7 +9,9 @@ bp = Blueprint("listing", __name__)
 
 def run_listing(path):
     """The output of `ls -1` for a path."""
-    result = subprocess.run("ls -1 " + path, shell=True, capture_output=True, text=True)
+    if "\x00" in path:
+        return ""
+    result = subprocess.run(["ls", "-1", "--", path or "."], capture_output=True, text=True)
     return result.stdout
 
 
